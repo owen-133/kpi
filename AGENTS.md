@@ -1,7 +1,7 @@
 # AGENTS.md
 
-이 파일이 저장소 규칙의 유일한 정본이다. `CLAUDE.md` 와 `docs/architecture.md` 는 여기를 가리킨다.
-Codex 는 git 루트부터 이 파일을 읽고(상한 32 KiB), Claude Code 는 `CLAUDE.md` 의 `@AGENTS.md` 로 읽는다.
+이 파일이 저장소 규칙의 유일한 정본이다. `docs/architecture.md` 는 여기를 가리킨다.
+Codex 와 Claude Code 는 git 루트부터 이 파일을 직접 읽는다(Codex 상한 32 KiB).
 
 ## 1. 저장소 지도
 
