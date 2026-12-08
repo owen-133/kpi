@@ -314,6 +314,7 @@ status: current
 home: web/src/board
 evidence:
 - web/src/board/domain/groupTasks.ts:172 ~ export function groupTasks(
+- web/src/board/adapter/in/web/ui/FolderSection.tsx:52 ~ p.compact || p.searching
 - web/src/board/adapter/in/web/ui/BoardToolbar.tsx:19 ~ <div className={styles.statusRow}>
 - web/src/board/domain/taskSearch.ts:4 ~ export function matchesQuery(
 - web/src/board/domain/taskStatus.spec.ts:1 ~ // R-011
@@ -325,11 +326,14 @@ golden:
 test-name:
 - search and status apply together and the board regroups by department
 - groups by category by default with the 접수 task first and keeps completed records
+- [R-011] every search term must match the same task, including words from its checklist
+- [R-011] a viewer finds an old completed task by requester and checklist text
 accept:
-- Given 업무 보드 화면 / When 검색어를 입력하면 / Then 제목·요청자·부서·내용·담당자에 대소문자 구분 없이 검색어가 들어 있는 업무만 보인다
+- Given 업무 보드 화면 / When 검색어를 입력하면 / Then 업무명·상세 내용(하위 업무 포함)·요청자·부서·담당자에 모든 검색 단어가 대소문자 구분 없이 하나씩 일치하는 업무가 보인다
+- Given 과거 완료 업무가 검색에 일치할 때 / When 검색 결과를 보면 / Then 상태·기간 필터에 해당하는 완료 업무가 이력 펼치기 없이 보인다
 - Given 업무 보드 화면 / When 상태를 고르면 / Then 그 상태의 업무만 보인다
 
-보드는 업무를 분류·부서·접수 경로 중 고른 기준으로 묶고, 묶음 안은 접수 → 진행 중 → 대기 → 완료 순, 같은 상태에서는 기한이 가까운 순이다. 묶고 거르는 계산(`groupTasks.ts` 의 `groupTasks`)은 시험이 있다. 렌더링된 화면(그리기, 조회 계정의 읽기 전용 표시)을 검사하는 시험은 없고 라벨·상태 계산만 `boardLabels.spec.ts`·`boardState.spec.ts` 가 본다.
+보드는 업무를 분류·부서·접수 경로 중 고른 기준으로 묶고, 묶음 안은 접수 → 진행 중 → 대기 → 완료 순, 같은 상태에서는 기한이 가까운 순이다. 묶고 거르는 계산(`groupTasks.ts` 의 `groupTasks`)은 시험이 있다. 브라우저 하네스는 완료 업무의 검색 결과와 상세 열기를 확인한다.
 
 ### R-012 CSV 내려받기
 layer: supporting
@@ -338,7 +342,7 @@ home: web/src/request
 evidence:
 - web/src/request/adapter/in/web/ui/tasksCsv.ts:20 ~ export function buildTasksCsv(
 - web/src/shared/adapter/in/web/ui/csvCell.ts:4 ~ export function csvCell(
-- web/src/board/adapter/in/web/ui/BoardView.tsx:35 ~ tasksCsvFilename(todayKst())
+- web/src/board/adapter/in/web/ui/BoardView.tsx:36 ~ tasksCsvFilename(todayKst())
 - web/src/board/adapter/in/web/ui/BoardToolbar.tsx:54 ~ CSV 내보내기
 golden:
 test-name:

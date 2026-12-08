@@ -12,6 +12,7 @@ type Props = {
   group: TaskGroup;
   now: string;
   compact: boolean;
+  searching: boolean;
   collapsed: boolean;
   historyOpen: boolean;
   onToggle: () => void;
@@ -48,10 +49,10 @@ export function FolderSection(p: Props) {
           ))}
         </span>
       </button>
-      {p.collapsed ? null : p.compact ? (
+      {p.collapsed ? null : p.compact || p.searching ? (
         <div className={styles.rows}>
           {group.tasks.map((task) => (
-            <TaskRow key={task.id} task={task} now={p.now} compact onOpen={p.onOpen} />
+            <TaskRow key={task.id} task={task} now={p.now} compact={p.compact} onOpen={p.onOpen} />
           ))}
         </div>
       ) : (

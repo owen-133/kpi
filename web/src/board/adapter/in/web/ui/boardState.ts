@@ -36,8 +36,9 @@ export function initialBoardState(now: string): BoardState {
   return { status: ALL_STATUSES, query: '', groupBy: 'date', dateField: 'activity', from: '', to: '', compact: false, collapsed: [], historyOpen: [], now };
 }
 
-// A group name only identifies a group inside one grouping.
-export const groupKey = (groupBy: GroupBy, name: string): string => `${groupBy}:${name}`;
+// Search results have their own collapsed groups.
+export const groupKey = (groupBy: GroupBy, name: string, searching = false): string =>
+  `${searching ? 'search:' : ''}${groupBy}:${name}`;
 
 const flip = (list: readonly string[], key: string): readonly string[] => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]);
 

@@ -51,3 +51,11 @@ test('[R-011] regex characters in the query are plain text', () => {
   assert.equal(matchesQuery({ ...task, title: 'a.b (c)' }, '.b ('), true);
   assert.equal(matchesQuery({ ...task, title: 'axb' }, 'a.b'), false);
 });
+
+test('[R-011] every search term must match the same task, including words from its checklist', () => {
+  const withChecklist = { ...task, description: '신규 입사 장비\n1. 계정 확인\n- [x] VPN 설치\n- [ ] 자료 전달' };
+  for (const query of ['  vpn\t김담당  LAPTOP ', '확인 장비', '전달 계정']) {
+    assert.equal(matchesQuery(withChecklist, query), true, query);
+  }
+  assert.equal(matchesQuery(withChecklist, 'vpn 다른업무'), false);
+});

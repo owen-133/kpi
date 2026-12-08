@@ -395,6 +395,25 @@ async function board(h) {
     {...A, role: 'viewer', action: 'viewer: click a task row', run: (p) => rowOf(p, TITLES.progress).click()},
     {...A, role: 'viewer', action: 'viewer: click CSV 내보내기', run: async (p, s, note) => { note.download = await download(p, () => p.getByRole('button', {name: 'CSV 내보내기'}).click()); }},
     {...A, role: 'viewer', action: 'viewer: choose the 업무 분류별 grouping', run: (p) => p.getByRole('combobox', {name: '카드 분류 기준'}).selectOption({label: '업무 분류별'})},
+    pick('find an old completed task by checklist and requester and open its detail', async (p, s) => {
+      s.env.at('2020-01-02T01:00:00Z');
+      const {id} = await s.env.api('/api/tasks', {
+        title: '보관실 정리', requester: '한시설', requested_at: '2020-01-02T01:00:00Z',
+        description: '비품 확인\n- [x] 폐기목록 정리',
+      });
+      await s.env.api(`/api/tasks/${id}/status`, {status: '완료'});
+      s.env.at(NOW);
+      await p.getByRole('button', {name: '새로고침'}).click();
+      await p.getByRole('button', {name: /2020-01-02/}).click();
+      const search = p.getByRole('searchbox', {name: '업무 검색'});
+      const result = p.getByRole('button', {name: /^보관실 정리 /});
+      await search.fill('폐기목록 한시설');
+      await result.waitFor({state: 'visible'});
+      await search.fill('');
+      await result.waitFor({state: 'hidden'});
+      await search.fill('한시설 폐기목록');
+      await result.click();
+    }, {mutates: true, afterScope: '#detail-dialog'}),
   ]);
   return {variants, interactions};
 }
@@ -672,7 +691,7 @@ const SCREENS = {
   board: {run: board, doc: [
     '# board', '',
     '업무를 카드 보드로 모아 보는 화면이다. 상태 버튼, 검색, 묶음 기준, 날짜 기준과 기간, 간략 보기, CSV 내보내기, 새로고침이 위에 있고 묶음별로 접을 수 있는 업무 줄이 이어진다 (R-011, R-012, R-033, R-034).',
-    '', '사용 방법', '- 상태 버튼과 검색어는 함께 적용된다. 일치하는 업무가 없으면 안내 문구가 나온다.',
+    '', '사용 방법', '- 검색 단어는 업무명·상세 내용(하위 업무 포함)·요청자·부서·담당자에 대조한다. 모든 단어가 일치해야 하며, 상태와 기간 필터도 함께 적용된다. 완료 업무는 검색 결과에서 바로 열 수 있다 (R-011). 일치하는 업무가 없으면 안내 문구가 나온다.',
     '- 묶음 기준은 날짜별·업무 분류별·요청 부서별·접수 경로별이다. 날짜별 묶음의 기준일은 처리일·요청일·완료일·등록일 중에서 고르고 시작일·종료일로 기간을 좁힌다.',
     '- 묶음 머리글을 누르면 접히고 다시 누르면 펼쳐진다.', '- 업무 줄을 누르면 상세 창이 열린다. 조회 계정은 조회 전용 표시가 붙고 등록 단추가 없다 (R-007).',
     '- 시험용으로 표시한 업무는 제목 앞에 구분 표시가 붙는다 (R-021).']},

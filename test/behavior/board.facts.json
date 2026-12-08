@@ -93,7 +93,7 @@
      "kind": "input",
      "type": "search",
      "label": "업무 검색",
-     "placeholder": "업무·요청자·부서·내용 검색"
+     "placeholder": "업무명·상세 내용·하위 업무·요청자 검색"
     },
     {
      "kind": "select",
@@ -351,7 +351,7 @@
      "kind": "input",
      "type": "search",
      "label": "업무 검색",
-     "placeholder": "업무·요청자·부서·내용 검색"
+     "placeholder": "업무명·상세 내용·하위 업무·요청자 검색"
     },
     {
      "kind": "select",
@@ -562,7 +562,7 @@
      "kind": "input",
      "type": "search",
      "label": "업무 검색",
-     "placeholder": "업무·요청자·부서·내용 검색"
+     "placeholder": "업무명·상세 내용·하위 업무·요청자 검색"
     },
     {
      "kind": "select",
@@ -805,7 +805,7 @@
      "kind": "input",
      "type": "search",
      "label": "업무 검색",
-     "placeholder": "업무·요청자·부서·내용 검색"
+     "placeholder": "업무명·상세 내용·하위 업무·요청자 검색"
     },
     {
      "kind": "select",
@@ -1503,7 +1503,9 @@
     "    - button \"기간 초기화\"",
     "    - text: 1개 그룹 · 1건 최신 날짜순 · 같은 날짜는 상태순 · 한국 날짜 기준 · 완료는 완료일, 미완료는 요청일",
     "    - button \"2026-11-08 (일) 전체 1건 · 미완료 0건 1\" [expanded]",
-    "    - button \"▸ 완료 업무 1건 이력 보기\"",
+    "    - button \"법인카드 정산 최도윤 · 경영지원팀 · 전화 · 담당 미배정 완료 · 상 기한 2026-11-08 처리 완료\":",
+    "      - strong: 법인카드 정산",
+    "      - text: 최도윤 · 경영지원팀 · 전화 · 담당 미배정 완료 · 상 기한 2026-11-08 처리 완료",
     "  - text: 아이지넷 · 요청부터 완료까지, 업무의 모든 순간을 기록합니다."
    ],
    "page": {
@@ -3049,6 +3051,74 @@
     "breadcrumb": "업무 보드",
     "title": "모든 요청을 하나의 흐름으로",
     "openDialogs": [],
+    "toast": null
+   }
+  },
+  {
+   "role": "admin",
+   "state": "populated",
+   "action": "find an old completed task by checklist and requester and open its detail",
+   "before": {
+    "sameAsBeforeOfInteraction": 0
+   },
+   "after": [
+    "- dialog:",
+    "  - paragraph: REQUEST DETAIL",
+    "  - heading \"보관실 정리\" [level=2]",
+    "  - button \"닫기\": ×",
+    "  - button \"업무 수정\"",
+    "  - text: 요청자 한시설 부서 — 접수 경로 분류 · 우선순위 · 요청일 2020-01-02 시스템 등록 시각 <TS> 처리 기한 — 완료 시각 <TS>",
+    "  - region \"하위 업무\":",
+    "    - heading \"상세 내용 · 하위 업무 (1/1 완료)\" [level=3]",
+    "    - text: 비품 확인",
+    "    - checkbox \"폐기목록 정리 완료\" [checked]",
+    "    - text: 폐기목록 정리 완료 하위 업무 추가",
+    "    - textbox \"하위 업무 추가\":",
+    "      - /placeholder: \"예: 계정 생성\"",
+    "    - button \"하위 업무 추가\"",
+    "    - paragraph: 번호 목록은 개별 완료 체크를 지원합니다. 전체 업무 상태는 별도로 변경하세요.",
+    "  - combobox \"업무 상태\":",
+    "    - option \"접수\"",
+    "    - option \"진행 중\"",
+    "    - option \"대기\"",
+    "    - option \"완료\" [selected]",
+    "  - button \"상태 변경\"",
+    "  - textbox \"업무 재개 사유\":",
+    "    - /placeholder: 재개 시 사유를 입력하세요",
+    "  - separator",
+    "  - text: 처리 메모",
+    "  - textbox \"처리 메모\":",
+    "    - /placeholder: 진행 내용이나 처리 결과를 남겨 주세요.",
+    "  - button \"메모 남기기\"",
+    "  - button \"업무 삭제\"",
+    "  - separator",
+    "  - heading \"담당자 · 첨부파일\" [level=3]",
+    "  - paragraph:",
+    "    - text: 실제 업무 · 지표 포함",
+    "    - button \"데이터 구분 변경\"",
+    "  - paragraph: 최초 배정 시각 미배정",
+    "  - textbox \"담당자\":",
+    "    - /placeholder: 담당자 이름",
+    "  - button \"담당자 배정\"",
+    "  - paragraph: 첨부파일이 없습니다.",
+    "  - text: 첨부파일 추가 (최대 1MB, 업무당 10개)",
+    "  - button \"첨부파일 추가 (최대 1MB, 업무당 10개)\"",
+    "  - separator",
+    "  - heading \"업무 이력\" [level=3]",
+    "  - paragraph: 등록 및 변경 시각은 서버에서 자동 기록합니다.",
+    "  - text: <TS> · 총무 담당자",
+    "  - strong: 상태 변경",
+    "  - paragraph: 접수 → 완료",
+    "  - text: <TS> · 총무 담당자",
+    "  - strong: 등록",
+    "  - paragraph: 업무가 접수되었습니다."
+   ],
+   "page": {
+    "breadcrumb": "업무 보드",
+    "title": "모든 요청을 하나의 흐름으로",
+    "openDialogs": [
+     "보관실 정리"
+    ],
     "toast": null
    }
   }

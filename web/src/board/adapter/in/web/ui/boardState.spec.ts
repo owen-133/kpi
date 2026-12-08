@@ -94,3 +94,12 @@ test('an unusable start day yields no groups instead of an error', () => {
   const s = boardReducer(initialBoardState(NOW), { type: 'from', day: '2026-13-45' });
   assert.deepEqual(visibleGroups([task('1')], s), []);
 });
+
+test('[R-011] search groups open independently of collapsed groups in the normal board', () => {
+  const browseKey = groupKey('date', '2020-01-02 (목)');
+  const searchKey = groupKey('date', '2020-01-02 (목)', true);
+  assert.notEqual(searchKey, browseKey);
+  const state = boardReducer(initialBoardState(NOW), { type: 'toggleGroup', key: browseKey });
+  assert.equal(state.collapsed.includes(searchKey), false);
+  assert.equal(state.collapsed.includes(browseKey), true);
+});

@@ -23,6 +23,7 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 export function BoardView() {
   const { tasks, session, texts, actions } = usePortal();
   const [state, dispatch] = useReducer(boardReducer, undefined, () => initialBoardState(new Date().toISOString()));
+  const searching = state.query.trim() !== '';
   const groups = visibleGroups(tasks, state);
   const taskCount = groups.reduce((sum, group) => sum + group.totalCount, 0);
   const line = summaryLine(groups.length, taskCount, state.groupBy, state.dateField);
@@ -65,13 +66,14 @@ export function BoardView() {
           </div>
         ) : (
           groups.map((group) => {
-            const key = groupKey(state.groupBy, group.name);
+            const key = groupKey(state.groupBy, group.name, searching);
             return (
               <FolderSection
                 key={key}
                 group={group}
                 now={state.now}
                 compact={state.compact}
+                searching={searching}
                 collapsed={state.collapsed.includes(key)}
                 historyOpen={state.historyOpen.includes(key)}
                 onToggle={() => dispatch({ type: 'toggleGroup', key })}

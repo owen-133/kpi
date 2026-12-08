@@ -1,8 +1,11 @@
 import type { BoardTask } from './BoardTask.ts';
 
-// Search covers title, requester, department, description and assignee; dates and category are not searched.
+// Checklist text is stored in the description.
 export function matchesQuery(task: BoardTask, query: string | null | undefined): boolean {
-  const needle = (query ?? '').trim().toLowerCase();
-  if (needle === '') return true;
-  return [task.title, task.requester, task.department, task.description, task.assignee].some((field) => (field ?? '').toLowerCase().includes(needle));
+  const normalized = (query ?? '').trim().toLowerCase();
+  if (normalized === '') return true;
+
+  const fields = [task.title, task.requester, task.department, task.description, task.assignee]
+    .map((field) => (field ?? '').toLowerCase());
+  return normalized.split(/\s+/).every((word) => fields.some((field) => field.includes(word)));
 }

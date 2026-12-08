@@ -36,7 +36,7 @@ export function BoardToolbar(p: Props) {
           type="search"
           className={styles.search}
           aria-label="업무 검색"
-          placeholder="업무·요청자·부서·내용 검색"
+          placeholder="업무명·상세 내용·하위 업무·요청자 검색"
           value={state.query}
           onChange={(event) => dispatch({ type: 'query', query: event.target.value })}
         />

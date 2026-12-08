@@ -1,10 +1,11 @@
-// R-001 R-002 R-003 R-004 R-006
+// R-001 R-002 R-003 R-004 R-006 R-011
 // Scenario: the request context through the whole guard pipeline over an in-memory PGlite holding supabase/*.sql.
 // Every case reads like something the administrator or the viewer does with the portal.
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createContainer } from '../../../../config/container.ts';
 import type { Container } from '../../../../config/container.ts';
+import { groupTasks } from '../../../../board/domain/groupTasks.ts';
 
 const ADMIN = 'admin-secret-1';
 const VIEWER = 'viewer-secret-2';
@@ -245,4 +246,23 @@ describe('reading a request', () => {
       assert.deepEqual([answer.status, answer.body], [404, { error: '지원하지 않는 요청입니다.' }], `${method} ${path}`);
     }
   });
+});
+
+it('[R-011] a viewer finds an old completed task by requester and checklist text', async () => {
+  const id = await newId({
+    title: '보관실 정리', requester: '한시설', requested_at: '2020-01-02T01:00:00Z',
+    description: '비품 확인\n- [x] 폐기목록 정리',
+  });
+  const other = await newId({ title: '후속 정리', requester: '한시설', description: '비품 확인' });
+  const deleted = await newId({ title: '중복', requester: '한시설', description: '- [ ] 폐기목록 정리' });
+  assert.equal((await send('POST', `/api/tasks/${id}/status`, { status: '완료' })).status, 200);
+  assert.equal((await send('POST', `/api/tasks/${deleted}/delete`, { reason: '중복 등록' })).status, 200);
+
+  const listed = await send('GET', '/api/tasks', undefined, 'viewer');
+  assert.equal(listed.status, 200);
+  const results = (query: string, status?: string) =>
+    groupTasks(listed.body, { query, status, groupBy: 'date', dateField: 'requested_at' }).flatMap((group) => group.tasks);
+  assert.deepEqual(results('폐기목록 한시설').map(({ id, status }) => ({ id, status })), [{ id, status: '완료' }]);
+  assert.deepEqual(results('폐기목록 한시설', '접수'), []);
+  assert.deepEqual(results('한시설', '접수').map((task) => task.id), [other]);
 });
