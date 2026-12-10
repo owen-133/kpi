@@ -9,7 +9,7 @@ import { DATE_FIELD_OPTIONS, GROUP_BY_OPTIONS } from './boardLabels.ts';
 import styles from './board.module.css';
 import { StatusMark } from './icons.tsx';
 
-type Props = { state: BoardState; counts: StatusCounts; dispatch: Dispatch<BoardAction>; onExport: () => void; onRefresh: () => void };
+type Props = { state: BoardState; counts: StatusCounts; dispatch: Dispatch<BoardAction>; onExport: (scope: 'all' | 'period') => void; onRefresh: () => void };
 
 // Status buttons, search, grouping, display switches and the date basis with its range.
 export function BoardToolbar(p: Props) {
@@ -50,7 +50,7 @@ export function BoardToolbar(p: Props) {
         <button className={styles.control} aria-pressed={state.compact} onClick={() => dispatch({ type: 'toggleCompact' })}>
           {state.compact ? '상세 보기' : '간략 보기'}
         </button>
-        <button className={styles.control} onClick={p.onExport}>
+        <button className={styles.control} onClick={() => p.onExport('all')}>
           전체 업무 CSV 내보내기
         </button>
         <button className={styles.control} onClick={p.onRefresh}>
@@ -78,6 +78,9 @@ export function BoardToolbar(p: Props) {
         </label>
         <button className={styles.control} onClick={() => dispatch({ type: 'resetRange' })}>
           기간 초기화
+        </button>
+        <button className={styles.control} disabled={!state.from && !state.to} onClick={() => p.onExport('period')}>
+          해당 기간 CSV 내보내기
         </button>
       </div>
     </>

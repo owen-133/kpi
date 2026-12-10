@@ -1,10 +1,11 @@
 'use client';
 
 import { useReducer } from 'react';
-import { buildTasksCsv, tasksCsvFilename } from '../../../../../request/adapter/in/web/ui/tasksCsv.ts';
+import { buildTasksCsv, taskPeriodCsvFilename, tasksCsvFilename } from '../../../../../request/adapter/in/web/ui/tasksCsv.ts';
 import { browserDownloadPort, downloadBlob } from '../../../../../shared/adapter/in/web/ui/download.ts';
 import { todayKst } from '../../../../../shared/adapter/in/web/ui/format.ts';
 import { usePortal } from '../../../../../portal/adapter/in/web/ui/PortalContext.tsx';
+import { filterTasksByDate } from '../../../../domain/groupTasks.ts';
 import { countByStatus } from '../../../../domain/statusCounts.ts';
 import { emptyMessage, summaryLine } from './boardLabels.ts';
 import { boardReducer, groupKey, initialBoardState, visibleGroups } from './boardState.ts';
@@ -32,10 +33,17 @@ export function BoardView() {
   const open = (id: string): void => {
     actions.openDetail(id).catch((error: unknown) => actions.toast(messageOf(error)));
   };
-  const exportCsv = (): void => {
+  const exportCsv = (scope: 'all' | 'period'): void => {
+    const { from, to, dateField } = state;
+    if (scope === 'period' && from && to && from > to) {
+      actions.toast('시작일을 종료일과 같거나 이전으로 설정하세요.');
+      return;
+    }
     actions.reloadTasksQuietly()
       .then((allTasks) => {
-        downloadBlob(browserDownloadPort(), tasksCsvFilename(todayKst()), new Blob([buildTasksCsv(allTasks)], { type: CSV_TYPE }));
+        const selected = scope === 'period' ? filterTasksByDate(allTasks, { from, to, dateField }) : allTasks;
+        const filename = scope === 'period' ? taskPeriodCsvFilename(from, to) : tasksCsvFilename(todayKst());
+        downloadBlob(browserDownloadPort(), filename, new Blob([buildTasksCsv(selected)], { type: CSV_TYPE }));
       })
       .catch((error: unknown) => actions.toast(messageOf(error)));
   };

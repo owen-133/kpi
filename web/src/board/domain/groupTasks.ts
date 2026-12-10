@@ -144,25 +144,34 @@ function groupByText(tasks: readonly BoardTask[], groupBy: Exclude<GroupBy, 'dat
     .sort((a, b) => statusRank(a.tasks[0]?.status) - statusRank(b.tasks[0]?.status) || byKoreanName(a.name, b.name));
 }
 
-function groupByDate(tasks: readonly BoardTask[], options: GroupOptions): TaskGroup[] {
-  const field = options.dateField ?? 'activity';
+export function filterTasksByDate<T extends BoardTask>(
+  tasks: readonly T[], options: Pick<GroupOptions, 'dateField' | 'from' | 'to'>,
+): readonly T[] {
   const from = checkedDay('시작일', options.from);
   const to = checkedDay('종료일', options.to);
-  const ranged = from !== '' || to !== '';
+  if (from === '' && to === '') return tasks;
+  const field = options.dateField ?? 'activity';
+  return tasks.filter((task) => {
+    const { day } = dayKeyOf(task, field);
+    return day !== '' && (from === '' || day >= from) && (to === '' || day <= to);
+  });
+}
+
+function groupByDate(tasks: readonly BoardTask[], options: GroupOptions): TaskGroup[] {
+  const field = options.dateField ?? 'activity';
   const dated = new Map<string, BoardTask[]>();
   const undated = new Map<string, BoardTask[]>();
-  for (const task of tasks) {
+  for (const task of filterTasksByDate(tasks, options)) {
     const { day, missingName } = dayKeyOf(task, field);
     if (day === '') {
       undated.set(missingName, [...(undated.get(missingName) ?? []), task]);
-    } else if ((from === '' || day >= from) && (to === '' || day <= to)) {
+    } else {
       dated.set(day, [...(dated.get(day) ?? []), task]);
     }
   }
   const newestFirst = [...dated.entries()]
     .sort(([a], [b]) => (a < b ? 1 : -1))
     .map(([day, list]) => buildGroup(`${day} (${weekdayOfDay(day)})`, day, list));
-  if (ranged) return newestFirst;
   const rest = [...undated.entries()].sort(([a], [b]) => byKoreanName(a, b)).map(([name, list]) => buildGroup(name, null, list));
   return [...newestFirst, ...rest];
 }

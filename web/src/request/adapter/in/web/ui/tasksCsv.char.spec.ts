@@ -24,7 +24,7 @@ const register = async (over: Record<string, unknown>): Promise<string> =>
 
 describe('R-012 CSV download', () => {
   // R-012
-  it('has the nine columns, a byte order mark, one row per request outside the trash, the test-data request included, and ignores any filter', async () => {
+  it('has the ten columns, a byte order mark, one row per request outside the trash, the test-data request included, and ignores any filter', async () => {
     await register({ title: '프린터 수리', department: '총무팀', channel: '메신저', category: '시설·환경' });
     const done = await register({ title: '완료 업무', requested_at: '2020-01-02T00:00:00Z' });
     const testing = await register({ title: '테스트 업무' });
@@ -36,7 +36,7 @@ describe('R-012 CSV download', () => {
     const csv = buildTasksCsv(tasks);
     assert.ok(csv.startsWith('﻿'), 'UTF-8 byte order mark first');
     const rows = csv.slice(1).split('\r\n');
-    assert.equal(rows[0], '"업무","요청자","부서","접수 경로","분류","상태","요청일","등록 시각","완료 시각"');
+    assert.equal(rows[0], '"업무","요청자","부서","접수 경로","분류","상태","요청일","등록 시각","완료 시각","하위 업무"');
     const titles = rows.slice(1).map((row) => row.split('","')[0].replace(/^"/, ''));
     assert.deepEqual(titles.sort(), ['완료 업무', '테스트 업무', '프린터 수리'], 'trash is out, test data is in, status does not filter');
     assert.ok(rows.some((row) => row.startsWith('"완료 업무"') && row.includes('","완료","2020-01-02"')));

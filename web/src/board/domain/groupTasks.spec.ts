@@ -3,7 +3,7 @@
 // R-034
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupTasks, InvalidBoardFilterError, representativeState, isUrgent, splitCompleted } from './groupTasks.ts';
+import { filterTasksByDate, groupTasks, InvalidBoardFilterError, representativeState, isUrgent, splitCompleted } from './groupTasks.ts';
 import { taskState } from './taskStatus.ts';
 import type { BoardTask } from './BoardTask.ts';
 
@@ -232,4 +232,18 @@ test('[R-011] splitCompleted separates 완료 from open work without losing a ta
   assert.deepEqual(ids(open), ['3']);
   assert.deepEqual(ids(completed), ['1']);
   assert.equal(open.length + completed.length, g.totalCount);
+});
+
+test('[R-012] period exports use inclusive KST dates and preserve task order', () => {
+  const later = { id: 'later', title: 'later', requested_at: '2026-11-05T15:00:00Z' };
+  const first = { id: 'first', title: 'first', requested_at: '2026-11-04T15:00:00Z' };
+  const completed = { ...first, id: 'completed', status: '완료', completed_at: '2026-11-05T14:59:59Z' };
+  const undated = { id: 'undated', title: 'undated' };
+  const list = [later, completed, first, undated];
+  assert.deepEqual(ids(filterTasksByDate(list, { from: '2026-11-05', to: '2026-11-05' })), ['completed', 'first']);
+  assert.deepEqual(ids(filterTasksByDate(list, { dateField: 'completed_at', to: '2026-11-05' })), ['completed']);
+  assert.deepEqual(ids(filterTasksByDate(list, { dateField: 'requested_at', from: '2026-11-06' })), ['later']);
+  assert.deepEqual(filterTasksByDate(list, {}), list);
+  assert.deepEqual(filterTasksByDate(list, { from: '2026-11-06', to: '2026-11-05' }), []);
+  assert.throws(() => filterTasksByDate(list, { from: '2026-02-31' }), InvalidBoardFilterError);
 });

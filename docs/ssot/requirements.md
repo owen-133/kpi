@@ -232,7 +232,7 @@ evidence:
 - web/src/access/adapter/in/web/guardPipeline.ts:32 ~ function unauthorized()
 - web/src/access/adapter/in/web/routes.ts:8 ~ pattern: '/health', isPublic: true
 - web/src/access/domain/AccessConfiguration.ts:38 ~ get shared(): boolean
-- web/src/board/adapter/in/web/ui/BoardView.tsx:15 ~ 로컬 개발 모드입니다
+- web/src/board/adapter/in/web/ui/BoardView.tsx:16 ~ 로컬 개발 모드입니다
 - web/src/access/application/service/AuthorizeRequestService.ts:17 ~ if (this.configuration.openMode) return this.configuration.openModeRole
 golden:
 - secured/health
@@ -313,7 +313,7 @@ layer: supporting
 status: current
 home: web/src/board
 evidence:
-- web/src/board/domain/groupTasks.ts:172 ~ export function groupTasks(
+- web/src/board/domain/groupTasks.ts:181 ~ export function groupTasks(
 - web/src/board/adapter/in/web/ui/FolderSection.tsx:52 ~ p.compact || p.searching
 - web/src/board/adapter/in/web/ui/BoardToolbar.tsx:19 ~ <div className={styles.statusRow}>
 - web/src/board/domain/taskSearch.ts:4 ~ export function matchesQuery(
@@ -340,21 +340,23 @@ layer: supporting
 status: current
 home: web/src/request
 evidence:
-- web/src/request/adapter/in/web/ui/tasksCsv.ts:20 ~ export function buildTasksCsv(
+- web/src/request/adapter/in/web/ui/tasksCsv.ts:21 ~ export function buildTasksCsv(
 - web/src/shared/adapter/in/web/ui/csvCell.ts:4 ~ export function csvCell(
-- web/src/board/adapter/in/web/ui/BoardView.tsx:38 ~ tasksCsvFilename(todayKst())
+- web/src/board/adapter/in/web/ui/BoardView.tsx:45 ~ tasksCsvFilename(todayKst())
 - web/src/board/adapter/in/web/ui/BoardToolbar.tsx:54 ~ 전체 업무 CSV 내보내기
 golden:
 test-name:
 - whitespace without a formula character, and formula characters that are not first, are left alone
 - a formula behind leading whitespace is guarded too: the apostrophe goes in front of the whitespace
 accept:
-- Given 업무 보드 화면 / When CSV 내려받기를 누르면 / Then 업무, 요청자, 부서, 접수 경로, 분류, 상태, 요청일, 등록 시각, 완료 시각 열의 `총무업무_전체_다운로드날짜.csv` 가 내려온다
+- Given 업무 보드 화면 / When CSV 내려받기를 누르면 / Then 업무, 요청자, 부서, 접수 경로, 분류, 상태, 요청일, 등록 시각, 완료 시각, 하위 업무 열의 `총무업무_전체_다운로드날짜.csv` 가 내려온다
+- Given 시작일 또는 종료일을 지정한 업무 보드 / When 해당 기간 CSV 내보내기를 누르면 / Then 선택한 날짜 기준과 한국 날짜로 경계일을 포함해 내려받는다
+- Given 완료 및 미완료 하위 업무가 있는 업무 / When 전체 또는 기간 CSV를 내보내면 / Then 하위 업무 열에 각 항목과 완료 여부가 줄 단위로 표시된다
 - Given 제목이 공백·탭·줄바꿈 뒤에 `=` 로 시작하는 업무 / When CSV 를 만들면 / Then 셀이 공백 앞의 `'` 로 시작해 수식으로 읽히지 않고, 공백만 있거나 수식 문자가 앞이 아닌 셀은 그대로다
 
 파일은 BOM 이 붙은 UTF-8 이고, 셀이 `=`·`+`·`@`·`-` 로 시작하면(앞에 공백·탭·줄바꿈·유니코드 공백이 있어도) 그 공백 앞에 `'` 를 붙여 수식으로 읽히지 않게 한다. 개선 이력 CSV 도 같은 함수(`csvCell`)를 쓰고, 지표 CSV 는 시스템 숫자·날짜만 담아 쓰지 않는다. 내려받는 목록은 화면 필터와 무관하게 휴지통을 뺀 전체 업무이고 테스트 업무(R-021)도 들어 있다.
 
-파일 내용과 이름은 `tasksCsv.char.spec.ts`·`tasksCsv.spec.ts` 가 고정한다. 브라우저 하네스는 날짜 필터를 적용한 상태에서 전체 업무 CSV를 내려받는다.
+파일 내용과 이름은 `tasksCsv.char.spec.ts`·`tasksCsv.spec.ts` 가 고정한다. 브라우저 하네스는 날짜 필터를 적용한 상태에서 전체 업무 CSV를 내려받고, 지정 기간 CSV의 범위와 하위 업무 상태도 확인한다.
 
 ### R-013 누적 실적과 소요 시간
 layer: supporting
@@ -866,7 +868,7 @@ home: web/src/board
 evidence:
 - web/src/shared/domain/kstDates.ts:31 ~ export function requestTimestampFor(
 - web/src/shared/domain/categories.ts:3 ~ export const FIXED_CATEGORY = '고정업무'
-- web/src/board/domain/groupTasks.ts:148 ~ const field = options.dateField ?? 'activity'
+- web/src/board/domain/groupTasks.ts:161 ~ const field = options.dateField ?? 'activity'
 - web/src/board/adapter/in/web/ui/BoardToolbar.tsx:63 ~ dispatch({ type: 'dateField'
 - web/src/request/adapter/in/web/ui/create/CreateDialog.tsx:57 ~ 요청일 *<input name="requested_at" type="date"
 - web/src/request/adapter/in/web/ui/detail/detailFlow.ts:47 ~ export function recordStatus(

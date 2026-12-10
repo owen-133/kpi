@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { buildTasksCsv, tasksCsvFilename } from './tasksCsv.ts';
 import type { TaskSummary } from './RequestApi.ts';
 
-const HEADER = '"업무","요청자","부서","접수 경로","분류","상태","요청일","등록 시각","완료 시각"';
+const HEADER = '"업무","요청자","부서","접수 경로","분류","상태","요청일","등록 시각","완료 시각","하위 업무"';
 
 function task(over: Record<string, unknown> = {}): TaskSummary {
   return {
@@ -35,8 +35,8 @@ test('rows are CRLF separated, every cell quoted, requested_at is the KST day an
     csv,
     '﻿' +
       HEADER +
-      '\r\n"프린터 수리","홍길동","총무팀","메신저","시설·환경","접수","2026-11-09","2026-11-09T09:14:00Z",""' +
-      '\r\n"두번째","홍길동","총무팀","메신저","시설·환경","완료","2026-11-09","2026-11-09T09:14:00Z","2026-11-10T01:00:00Z"',
+      '\r\n"프린터 수리","홍길동","총무팀","메신저","시설·환경","접수","2026-11-09","2026-11-09T09:14:00Z","",""' +
+      '\r\n"두번째","홍길동","총무팀","메신저","시설·환경","완료","2026-11-09","2026-11-09T09:14:00Z","2026-11-10T01:00:00Z",""',
   );
 });
 
@@ -86,4 +86,10 @@ test('missing values print as empty quoted cells', () => {
 
 test('the file name carries the KST day', () => {
   assert.equal(tasksCsvFilename('2026-11-10'), '총무업무_전체_2026-11-10.csv');
+});
+
+test('[R-012] exports checklist labels and completion in one quoted cell', () => {
+  const csv = buildTasksCsv([task({ description: '안내\n1. [x] 확인, "서류"\n- [ ] =자료 전달\n2. 기존 항목' })]);
+  assert.ok(csv.endsWith(',"[완료] 확인, ""서류""\r\n[미완료] =자료 전달\r\n[미완료] 기존 항목"'));
+  assert.ok(buildTasksCsv([task({ description: null })]).endsWith(',"",""'));
 });
