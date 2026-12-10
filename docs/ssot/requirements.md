@@ -342,19 +342,19 @@ home: web/src/request
 evidence:
 - web/src/request/adapter/in/web/ui/tasksCsv.ts:20 ~ export function buildTasksCsv(
 - web/src/shared/adapter/in/web/ui/csvCell.ts:4 ~ export function csvCell(
-- web/src/board/adapter/in/web/ui/BoardView.tsx:36 ~ tasksCsvFilename(todayKst())
-- web/src/board/adapter/in/web/ui/BoardToolbar.tsx:54 ~ CSV 내보내기
+- web/src/board/adapter/in/web/ui/BoardView.tsx:38 ~ tasksCsvFilename(todayKst())
+- web/src/board/adapter/in/web/ui/BoardToolbar.tsx:54 ~ 전체 업무 CSV 내보내기
 golden:
 test-name:
 - whitespace without a formula character, and formula characters that are not first, are left alone
 - a formula behind leading whitespace is guarded too: the apostrophe goes in front of the whitespace
 accept:
-- Given 업무 보드 화면 / When CSV 내려받기를 누르면 / Then 업무, 요청자, 부서, 접수 경로, 분류, 상태, 요청일, 등록 시각, 완료 시각 열의 `총무업무_날짜.csv` 가 내려온다
+- Given 업무 보드 화면 / When CSV 내려받기를 누르면 / Then 업무, 요청자, 부서, 접수 경로, 분류, 상태, 요청일, 등록 시각, 완료 시각 열의 `총무업무_전체_다운로드날짜.csv` 가 내려온다
 - Given 제목이 공백·탭·줄바꿈 뒤에 `=` 로 시작하는 업무 / When CSV 를 만들면 / Then 셀이 공백 앞의 `'` 로 시작해 수식으로 읽히지 않고, 공백만 있거나 수식 문자가 앞이 아닌 셀은 그대로다
 
 파일은 BOM 이 붙은 UTF-8 이고, 셀이 `=`·`+`·`@`·`-` 로 시작하면(앞에 공백·탭·줄바꿈·유니코드 공백이 있어도) 그 공백 앞에 `'` 를 붙여 수식으로 읽히지 않게 한다. 개선 이력 CSV 도 같은 함수(`csvCell`)를 쓰고, 지표 CSV 는 시스템 숫자·날짜만 담아 쓰지 않는다. 내려받는 목록은 화면 필터와 무관하게 휴지통을 뺀 전체 업무이고 테스트 업무(R-021)도 들어 있다.
 
-파일 내용과 이름은 `tasksCsv.char.spec.ts`·`tasksCsv.spec.ts` 가 고정한다. 버튼을 눌러 파일이 내려오는 화면 동작은 직접 검사하는 시험이 없다(리뷰에서 본다).
+파일 내용과 이름은 `tasksCsv.char.spec.ts`·`tasksCsv.spec.ts` 가 고정한다. 브라우저 하네스는 날짜 필터를 적용한 상태에서 전체 업무 CSV를 내려받는다.
 
 ### R-013 누적 실적과 소요 시간
 layer: supporting

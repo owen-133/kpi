@@ -25,4 +25,4 @@ export function buildTasksCsv(tasks: readonly TaskSummary[]): string {
   return '﻿' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
 
-export const tasksCsvFilename = (today: string): string => `총무업무_${today}.csv`;
+export const tasksCsvFilename = (today: string): string => `총무업무_전체_${today}.csv`;

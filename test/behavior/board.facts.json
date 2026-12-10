@@ -77,7 +77,7 @@
     },
     {
      "kind": "button",
-     "name": "CSV 내보내기"
+     "name": "전체 업무 CSV 내보내기"
     },
     {
      "kind": "button",
@@ -185,7 +185,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -280,7 +280,7 @@
     },
     {
      "kind": "button",
-     "name": "CSV 내보내기"
+     "name": "전체 업무 CSV 내보내기"
     },
     {
      "kind": "button",
@@ -443,7 +443,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -546,7 +546,7 @@
     },
     {
      "kind": "button",
-     "name": "CSV 내보내기"
+     "name": "전체 업무 CSV 내보내기"
     },
     {
      "kind": "button",
@@ -651,7 +651,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -734,7 +734,7 @@
     },
     {
      "kind": "button",
-     "name": "CSV 내보내기"
+     "name": "전체 업무 CSV 내보내기"
     },
     {
      "kind": "button",
@@ -894,7 +894,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -961,7 +961,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1036,7 +1036,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1100,7 +1100,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1156,7 +1156,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1212,7 +1212,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1268,7 +1268,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1324,7 +1324,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1380,7 +1380,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1434,7 +1434,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1488,7 +1488,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1559,7 +1559,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1634,7 +1634,7 @@
     "      - option \"요청 부서별\" [selected]",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1707,7 +1707,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\" [selected]",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1797,7 +1797,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1872,7 +1872,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -1944,7 +1944,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2019,7 +2019,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2086,7 +2086,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2160,7 +2160,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2214,7 +2214,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"상세 보기\" [pressed]",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2293,7 +2293,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2379,7 +2379,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2425,7 +2425,7 @@
   {
    "role": "admin",
    "state": "populated",
-   "action": "click CSV 내보내기",
+   "action": "click 전체 업무 CSV 내보내기",
    "before": {
     "sameAsBeforeOfInteraction": 0
    },
@@ -2437,7 +2437,7 @@
     "toast": null
    },
    "download": {
-    "filename": "총무업무_2026-11-09.csv",
+    "filename": "총무업무_전체_2026-11-09.csv",
     "text": [
      "﻿\"업무\",\"요청자\",\"부서\",\"접수 경로\",\"분류\",\"상태\",\"요청일\",\"등록 시각\",\"완료 시각\"",
      "\"월간 소모품 점검\",\"박민수\",\"총무팀\",\"메신저\",\"고정업무\",\"접수\",\"2026-11-09\",\"<TS>\",\"\"",
@@ -2479,7 +2479,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2556,7 +2556,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2633,7 +2633,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2778,7 +2778,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2833,7 +2833,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2861,7 +2861,7 @@
   {
    "role": "admin",
    "state": "empty",
-   "action": "empty state: click CSV 내보내기",
+   "action": "empty state: click 전체 업무 CSV 내보내기",
    "before": {
     "sameAsBeforeOfInteraction": 35
    },
@@ -2873,7 +2873,7 @@
     "toast": null
    },
    "download": {
-    "filename": "총무업무_2026-11-09.csv",
+    "filename": "총무업무_전체_2026-11-09.csv",
     "text": [
      "﻿\"업무\",\"요청자\",\"부서\",\"접수 경로\",\"분류\",\"상태\",\"요청일\",\"등록 시각\",\"완료 시각\""
     ]
@@ -2904,7 +2904,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",
@@ -2955,7 +2955,7 @@
   {
    "role": "viewer",
    "state": "populated",
-   "action": "viewer: click CSV 내보내기",
+   "action": "viewer: click 전체 업무 CSV 내보내기",
    "before": {
     "sameAsBeforeOfInteraction": 38
    },
@@ -2967,7 +2967,7 @@
     "toast": null
    },
    "download": {
-    "filename": "총무업무_2026-11-09.csv",
+    "filename": "총무업무_전체_2026-11-09.csv",
     "text": [
      "﻿\"업무\",\"요청자\",\"부서\",\"접수 경로\",\"분류\",\"상태\",\"요청일\",\"등록 시각\",\"완료 시각\"",
      "\"월간 소모품 점검\",\"박민수\",\"총무팀\",\"메신저\",\"고정업무\",\"접수\",\"2026-11-09\",\"<TS>\",\"\"",
@@ -3008,7 +3008,7 @@
     "      - option \"요청 부서별\"",
     "      - option \"접수 경로별\"",
     "    - button \"간략 보기\"",
-    "    - button \"CSV 내보내기\"",
+    "    - button \"전체 업무 CSV 내보내기\"",
     "    - button \"새로고침\"",
     "    - text: 날짜 기준",
     "    - combobox \"날짜 기준\":",

@@ -26,7 +26,7 @@ describe('R-012 CSV download', () => {
   // R-012
   it('has the nine columns, a byte order mark, one row per request outside the trash, the test-data request included, and ignores any filter', async () => {
     await register({ title: '프린터 수리', department: '총무팀', channel: '메신저', category: '시설·환경' });
-    const done = await register({ title: '완료 업무' });
+    const done = await register({ title: '완료 업무', requested_at: '2020-01-02T00:00:00Z' });
     const testing = await register({ title: '테스트 업무' });
     const trashed = await register({ title: '휴지통 업무' });
     await send('POST', `/api/tasks/${done}/status`, { status: '완료' });
@@ -39,6 +39,7 @@ describe('R-012 CSV download', () => {
     assert.equal(rows[0], '"업무","요청자","부서","접수 경로","분류","상태","요청일","등록 시각","완료 시각"');
     const titles = rows.slice(1).map((row) => row.split('","')[0].replace(/^"/, ''));
     assert.deepEqual(titles.sort(), ['완료 업무', '테스트 업무', '프린터 수리'], 'trash is out, test data is in, status does not filter');
+    assert.ok(rows.some((row) => row.startsWith('"완료 업무"') && row.includes('","완료","2020-01-02"')));
     const mine = rows.find((row) => row.startsWith('"프린터 수리"')) as string;
     assert.ok(mine.startsWith('"프린터 수리","홍길동","총무팀","메신저","시설·환경","접수","2026-11-09"'));
     assert.equal(tasks.length, 3);
@@ -51,7 +52,7 @@ describe('R-012 CSV download', () => {
     assert.ok(buildTasksCsv(tasks).includes('"\'=HYPERLINK(""http://x"")"'));
   });
   // R-012
-  it('the file is named 총무업무_<KST day>.csv', () => {
-    assert.equal(tasksCsvFilename('2026-11-10'), '총무업무_2026-11-10.csv');
+  it('the file is named 총무업무_전체_<KST day>.csv', () => {
+    assert.equal(tasksCsvFilename('2026-11-10'), '총무업무_전체_2026-11-10.csv');
   });
 });

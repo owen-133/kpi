@@ -33,7 +33,11 @@ export function BoardView() {
     actions.openDetail(id).catch((error: unknown) => actions.toast(messageOf(error)));
   };
   const exportCsv = (): void => {
-    downloadBlob(browserDownloadPort(), tasksCsvFilename(todayKst()), new Blob([buildTasksCsv(tasks)], { type: CSV_TYPE }));
+    actions.reloadTasksQuietly()
+      .then((allTasks) => {
+        downloadBlob(browserDownloadPort(), tasksCsvFilename(todayKst()), new Blob([buildTasksCsv(allTasks)], { type: CSV_TYPE }));
+      })
+      .catch((error: unknown) => actions.toast(messageOf(error)));
   };
   const refresh = (): void => {
     actions

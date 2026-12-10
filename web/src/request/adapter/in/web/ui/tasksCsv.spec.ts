@@ -85,5 +85,5 @@ test('missing values print as empty quoted cells', () => {
 });
 
 test('the file name carries the KST day', () => {
-  assert.equal(tasksCsvFilename('2026-11-10'), '총무업무_2026-11-10.csv');
+  assert.equal(tasksCsvFilename('2026-11-10'), '총무업무_전체_2026-11-10.csv');
 });

@@ -51,7 +51,7 @@ export function BoardToolbar(p: Props) {
           {state.compact ? '상세 보기' : '간략 보기'}
         </button>
         <button className={styles.control} onClick={p.onExport}>
-          CSV 내보내기
+          전체 업무 CSV 내보내기
         </button>
         <button className={styles.control} onClick={p.onRefresh}>
           새로고침

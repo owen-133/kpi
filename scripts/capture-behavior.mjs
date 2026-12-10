@@ -381,7 +381,12 @@ async function board(h) {
     pick('click the first group header to collapse it', (p) => reg(p).locator('button[aria-expanded="true"]').first().click()),
     pick('collapse then expand the first group header', async (p) => { const b = reg(p).locator('button[aria-expanded]').first(); await b.click(); await b.click(); }),
     pick('group by 업무 분류별 then collapse the first group', async (p) => { await p.getByRole('combobox', {name: '카드 분류 기준'}).selectOption({label: '업무 분류별'}); await settle(p, 100); await reg(p).locator('button[aria-expanded="true"]').first().click(); }),
-    pick('click CSV 내보내기', async (p, s, note) => { note.download = await download(p, () => p.getByRole('button', {name: 'CSV 내보내기'}).click()); }),
+    pick('click 전체 업무 CSV 내보내기', async (p, s, note) => {
+      await p.getByRole('textbox', {name: '시작일'}).fill('2026-11-09');
+      await p.getByText('1개 그룹 · 1건', {exact: true}).waitFor();
+      note.download = await download(p, () => p.getByRole('button', {name: '전체 업무 CSV 내보내기'}).click());
+      await p.getByRole('button', {name: '기간 초기화'}).click();
+    }),
     pick('add a task through the API then click 새로고침', async (p, s) => { s.env.at(NOW); await s.env.api('/api/tasks', {title: '새로고침 확인', requester: '확인자', requested_at: '2026-11-09T00:00:00+09:00'}); await p.getByRole('button', {name: '새로고침'}).click(); }, {mutates: true}),
     pick('click ▸ 완료 업무 이력 보기 in a group', (p) => p.getByRole('button', {name: /완료 업무 \d+건/}).first().click()),
     pick('click every ▸ 완료 업무 이력 보기 toggle', async (p) => { const t = p.getByRole('button', {name: /완료 업무 \d+건/}); for (let i = 0, n = await t.count(); i < n; i++) await t.nth(i).click(); }),
@@ -391,9 +396,9 @@ async function board(h) {
     pick('click 새 업무 등록', (p) => p.getByRole('button', {name: '＋ 새 업무 등록'}).click()),
     {...A, state: 'empty', action: 'empty state: click 새로고침', run: (p) => p.getByRole('button', {name: '새로고침'}).click()},
     {...A, state: 'empty', action: 'empty state: type in the search box', run: (p) => p.getByRole('searchbox', {name: '업무 검색'}).fill('아무거나')},
-    {...A, state: 'empty', action: 'empty state: click CSV 내보내기', run: async (p, s, note) => { note.download = await download(p, () => p.getByRole('button', {name: 'CSV 내보내기'}).click()); }},
+    {...A, state: 'empty', action: 'empty state: click 전체 업무 CSV 내보내기', run: async (p, s, note) => { note.download = await download(p, () => p.getByRole('button', {name: '전체 업무 CSV 내보내기'}).click()); }},
     {...A, role: 'viewer', action: 'viewer: click a task row', run: (p) => rowOf(p, TITLES.progress).click()},
-    {...A, role: 'viewer', action: 'viewer: click CSV 내보내기', run: async (p, s, note) => { note.download = await download(p, () => p.getByRole('button', {name: 'CSV 내보내기'}).click()); }},
+    {...A, role: 'viewer', action: 'viewer: click 전체 업무 CSV 내보내기', run: async (p, s, note) => { note.download = await download(p, () => p.getByRole('button', {name: '전체 업무 CSV 내보내기'}).click()); }},
     {...A, role: 'viewer', action: 'viewer: choose the 업무 분류별 grouping', run: (p) => p.getByRole('combobox', {name: '카드 분류 기준'}).selectOption({label: '업무 분류별'})},
     pick('find an old completed task by checklist and requester and open its detail', async (p, s) => {
       s.env.at('2020-01-02T01:00:00Z');
@@ -690,9 +695,10 @@ const SCREENS = {
     '- 이 화면이 열려 있고 창이 닫혀 있으면 30초마다 목록을 다시 불러온다 (R-013).', '- 조회 계정은 같은 내용을 읽기만 한다 (R-007).', '- 비어 있는 상태는 처리할 업무가 없다는 안내를 보여 준다.']},
   board: {run: board, doc: [
     '# board', '',
-    '업무를 카드 보드로 모아 보는 화면이다. 상태 버튼, 검색, 묶음 기준, 날짜 기준과 기간, 간략 보기, CSV 내보내기, 새로고침이 위에 있고 묶음별로 접을 수 있는 업무 줄이 이어진다 (R-011, R-012, R-033, R-034).',
+    '업무를 카드 보드로 모아 보는 화면이다. 상태 버튼, 검색, 묶음 기준, 날짜 기준과 기간, 간략 보기, 전체 업무 CSV 내보내기, 새로고침이 위에 있고 묶음별로 접을 수 있는 업무 줄이 이어진다 (R-011, R-012, R-033, R-034).',
     '', '사용 방법', '- 검색 단어는 업무명·상세 내용(하위 업무 포함)·요청자·부서·담당자에 대조한다. 모든 단어가 일치해야 하며, 상태와 기간 필터도 함께 적용된다. 완료 업무는 검색 결과에서 바로 열 수 있다 (R-011). 일치하는 업무가 없으면 안내 문구가 나온다.',
     '- 묶음 기준은 날짜별·업무 분류별·요청 부서별·접수 경로별이다. 날짜별 묶음의 기준일은 처리일·요청일·완료일·등록일 중에서 고르고 시작일·종료일로 기간을 좁힌다.',
+    '- 전체 업무 CSV에는 날짜·검색·상태 필터와 관계없이 휴지통 밖의 업무가 모두 들어간다. 파일명 날짜는 다운로드 날짜다 (R-012).',
     '- 묶음 머리글을 누르면 접히고 다시 누르면 펼쳐진다.', '- 업무 줄을 누르면 상세 창이 열린다. 조회 계정은 조회 전용 표시가 붙고 등록 단추가 없다 (R-007).',
     '- 시험용으로 표시한 업무는 제목 앞에 구분 표시가 붙는다 (R-021).']},
   report: {run: report, doc: [
